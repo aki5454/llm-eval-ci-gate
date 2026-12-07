@@ -1,0 +1,15 @@
+{
+  "name": "llm-eval-ci-gate",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency TypeScript CI gate for deterministic LLM and grounded RAG accuracy regression checks.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/eval-gate.test.ts",
+    "demo:pass": "node src/cli.ts --golden examples/golden.jsonl --predictions examples/predictions-pass.jsonl --min-pass-rate 1.0",
+    "demo:regress": "node src/cli.ts --golden examples/golden.jsonl --predictions examples/predictions-regress.jsonl --min-pass-rate 1.0"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

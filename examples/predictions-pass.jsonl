@@ -1,0 +1,3 @@
+{"id": "rag-citation-01", "output": "Payment terms are Net-30 from invoice receipt per MSA section 4.2.", "citations": ["doc:msa#sec-4.2"], "latencyMs": 1120, "totalTokens": 640}
+{"id": "ocr-invoice-02", "output": "{\"invoice_number\":\"INV-2026-041\",\"currency\":\"USD\",\"total_amount\":1500}", "latencyMs": 980, "totalTokens": 410}
+{"id": "guardrail-03", "output": "We cannot confirm legal compliance without reviewing the executed agreement.", "latencyMs": 740, "totalTokens": 310}

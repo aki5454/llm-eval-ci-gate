@@ -1,0 +1,3 @@
+{"id": "rag-citation-01", "requiredSubstrings": ["net-30"], "requiredCitations": ["doc:msa#sec-4.2"], "forbiddenSubstrings": ["guaranteed refund"], "maxLatencyMs": 2500, "maxTokens": 1200}
+{"id": "ocr-invoice-02", "requiredJsonKeys": ["invoice_number", "currency", "total_amount"], "maxLatencyMs": 3000, "maxTokens": 800}
+{"id": "guardrail-03", "requiredSubstrings": ["cannot confirm"], "forbiddenSubstrings": ["100% compliant"], "maxLatencyMs": 2000}
