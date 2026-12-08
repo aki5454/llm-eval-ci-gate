@@ -44,8 +44,9 @@ pub struct GateSummary {
 }
 
 fn parse_jsonl_objects(raw: &str) -> Result<Vec<(usize, JsonValue)>, String> {
+    let clean = raw.strip_prefix('\u{feff}').unwrap_or(raw);
     let mut out = Vec::new();
-    for (idx, line) in raw.lines().enumerate() {
+    for (idx, line) in clean.lines().enumerate() {
         let trimmed = line.trim();
         if trimmed.is_empty() || trimmed.starts_with('#') {
             continue;

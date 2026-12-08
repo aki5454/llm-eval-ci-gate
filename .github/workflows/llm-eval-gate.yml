@@ -12,9 +12,8 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
       - run: cargo run -- --golden examples/golden.jsonl --predictions examples/predictions-pass.jsonl --min-pass-rate 1.0
-      - name: Verify regressed predictions fail the gate
+      - name: Verify regressed predictions fail the gate with exit code 1
         run: |
-          if cargo run -- --golden examples/golden.jsonl --predictions examples/predictions-regress.jsonl --min-pass-rate 0.95; then
-            echo "Expected regressed predictions to fail"
-            exit 1
-          fi
+          status=0
+          cargo run -- --golden examples/golden.jsonl --predictions examples/predictions-regress.jsonl --min-pass-rate 0.95 || status=$?
+          test "$status" -eq 1

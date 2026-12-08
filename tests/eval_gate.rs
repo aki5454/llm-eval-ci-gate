@@ -107,3 +107,12 @@ fn handles_missing_prediction_and_unicode_json_escapes() {
     assert!(!summary.results[1].passed);
     assert!(summary.results[1].failures[0].contains("Missing prediction"));
 }
+
+#[test]
+fn rejects_signed_hex_escape_and_accepts_utf8_bom_jsonl() {
+    assert!(json::parse(r#"{"k":"\u+041"}"#).is_err());
+    let bom_jsonl = "\u{feff}{\"id\":\"bom-01\",\"requiredSubstrings\":[\"ok\"]}\n";
+    let parsed = parse_golden_jsonl(bom_jsonl).expect("BOM-prefixed JSONL should parse");
+    assert_eq!(parsed.len(), 1);
+    assert_eq!(parsed[0].id, "bom-01");
+}

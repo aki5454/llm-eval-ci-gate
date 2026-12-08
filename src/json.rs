@@ -227,6 +227,9 @@ impl<'a> Parser<'a> {
         }
         let hex_bytes = &self.bytes[self.pos..self.pos + 4];
         self.pos += 4;
+        if !hex_bytes.iter().all(u8::is_ascii_hexdigit) {
+            return Err("Invalid hex digit in \\uXXXX escape".to_string());
+        }
         let hex = std::str::from_utf8(hex_bytes)
             .map_err(|_| "Non-ASCII bytes in \\uXXXX escape".to_string())?;
         u16::from_str_radix(hex, 16).map_err(|_| format!("Invalid hex escape '\\u{hex}'"))
