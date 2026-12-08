@@ -225,8 +225,10 @@ impl<'a> Parser<'a> {
         if self.pos + 4 > self.bytes.len() {
             return Err("Truncated \\uXXXX escape".to_string());
         }
-        let hex = &self.src[self.pos..self.pos + 4];
+        let hex_bytes = &self.bytes[self.pos..self.pos + 4];
         self.pos += 4;
+        let hex = std::str::from_utf8(hex_bytes)
+            .map_err(|_| "Non-ASCII bytes in \\uXXXX escape".to_string())?;
         u16::from_str_radix(hex, 16).map_err(|_| format!("Invalid hex escape '\\u{hex}'"))
     }
 
